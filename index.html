@@ -487,4 +487,17 @@
             </div>
 
             <div class="modal-controls">
-                <button type
+                <button type="button" class="btn-icon modal-skip-btn" onclick="prevSong()">⏮️</button>
+                <button type="button" class="modal-play-btn" id="modal-play-btn" onclick="togglePlay()">▶️</button>
+                <button type="button" class="btn-icon modal-skip-btn" onclick="nextSong()">⏭️</button>
+            </div>
+
+            <div class="status-msg" id="status-msg"></div>
+        </div>
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
