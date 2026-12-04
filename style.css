@@ -1,1 +1,418 @@
+:root {
+    --bg-dark: #121212;
+    --card-dark: #181818;
+    --card-hover: #282828;
+    --love-accent: #ff4d6d;
+    --text-main: #ffffff;
+    --text-sub: #b3b3b3;
+}
 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Circular', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #3b0d1c 0%, var(--bg-dark) 45%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 110px;
+}
+
+/* HEADER ESTILO PLAYLIST SPOTIFY */
+.header {
+    padding: 35px 20px 25px;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.tag {
+    background: rgba(255, 77, 109, 0.25);
+    color: #ff8fa3;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: var(--text-sub);
+    font-size: 0.95rem;
+}
+
+/* SECCIÓN ROCOLA (GRID DE VINILOS) */
+.jukebox-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vinyl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 18px;
+}
+
+.vinyl-card {
+    background: var(--card-dark);
+    padding: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.vinyl-card:hover {
+    background: var(--card-hover);
+    transform: translateY(-4px);
+}
+
+.vinyl-card.active {
+    border: 1px solid var(--love-accent);
+    background: #2a161d;
+}
+
+/* EFECTO DISCO DE VINILO */
+.vinyl-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.vinyl-disc {
+    width: 95%;
+    height: 95%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        #111 0,
+        #111 4px,
+        #222 5px,
+        #111 6px
+    );
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.vinyl-card.playing .vinyl-disc {
+    animation: spin 6s linear infinite;
+}
+
+.vinyl-cover {
+    width: 58%;
+    height: 58%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #111;
+}
+
+.vinyl-hole {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: var(--card-dark);
+    border-radius: 50%;
+    border: 2px solid #444;
+}
+
+.play-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--love-accent);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.25s ease;
+}
+
+.vinyl-card:hover .play-badge,
+.vinyl-card.active .play-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.card-artist {
+    font-size: 0.82rem;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* BARRA INFERIOR ESTILO SPOTIFY */
+.spotify-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #181818;
+    border-top: 1px solid #282828;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    cursor: pointer;
+}
+
+.bar-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.bar-cover {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.bar-text {
+    min-width: 0;
+}
+
+.bar-title {
+    font-size: 0.92rem;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bar-artist {
+    font-size: 0.78rem;
+    color: var(--text-sub);
+}
+
+.bar-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.btn-main-play {
+    background: white;
+    color: black;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* MODAL PANTALLA COMPLETA TIPO SPOTIFY NOW PLAYING */
+.now-playing-modal {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, #591329 0%, #121212 85%);
+    z-index: 200;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overflow-y: auto;
+}
+
+.now-playing-modal.open {
+    transform: translateY(0);
+}
+
+.modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.modal-header-label {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.modal-spacer {
+    width: 24px;
+}
+
+.modal-body {
+    max-width: 450px;
+    width: 100%;
+    margin: 15px auto;
+    text-align: center;
+}
+
+.big-cover {
+    width: 240px;
+    height: 240px;
+    border-radius: 14px;
+    object-fit: cover;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    margin-bottom: 22px;
+}
+
+.modal-song-info {
+    text-align: left;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-song-info h2 {
+    font-size: 1.4rem;
+}
+
+.modal-song-info p {
+    color: var(--text-sub);
+    font-size: 0.95rem;
+}
+
+.modal-heart {
+    font-size: 1.5rem;
+}
+
+/* TARJETA DE POEMA (ESTILO LETRAS DE SPOTIFY) */
+.lyrics-card {
+    background: rgba(255, 77, 109, 0.18);
+    border: 1px solid rgba(255, 77, 109, 0.35);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.lyrics-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ff8fa3;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.lyrics-text {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    font-weight: 500;
+    color: #fff;
+    white-space: pre-line;
+}
+
+.progress-container {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.progress-container input[type="range"] {
+    width: 100%;
+    accent-color: white;
+    cursor: pointer;
+}
+
+.time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-sub);
+    margin-top: 4px;
+}
+
+.modal-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+}
+
+.modal-skip-btn {
+    font-size: 1.8rem;
+}
+
+.modal-play-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: white;
+    color: black;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
