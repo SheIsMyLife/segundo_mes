@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Rocola ❤️ - 2 Meses</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="header">
+        <span class="tag">Feliz 2° Mes • 9 de Diciembre</span>
+        <h1>Nuestra Rocola ❤️</h1>
+        <p>Toca un disco para ponerlo a sonar</p>
+    </div>
+
+    <div class="jukebox-container">
+        <div class="section-title">💿 Selecciona tu vinilo</div>
+        <div class="vinyl-grid" id="vinyl-grid"></div>
+    </div>
+
+    <!-- BARRA INFERIOR TIPO SPOTIFY -->
+    <div class="spotify-bar" onclick="openModal()">
+        <div class="bar-info">
+            <img src="" alt="Portada" class="bar-cover" id="bar-cover">
+            <div class="bar-text">
+                <div class="bar-title" id="bar-title">Elige un disco...</div>
+                <div class="bar-artist" id="bar-artist">Toca aquí para ver la dedicatoria</div>
+            </div>
+        </div>
+        <div class="bar-controls" onclick="event.stopPropagation()">
+            <button class="btn-icon" onclick="prevSong()" title="Anterior">⏮️</button>
+            <button class="btn-main-play" id="bar-play-btn" onclick="togglePlay()" title="Reproducir/Pausar">▶️</button>
+            <button class="btn-icon" onclick="nextSong()" title="Siguiente">⏭️</button>
+        </div>
+    </div>
+
+    <!-- VISTA EXPANDIDA TIPO SPOTIFY -->
+    <div class="now-playing-modal" id="modal">
+        <div class="modal-top">
+            <button class="btn-icon" onclick="closeModal()" title="Cerrar">⌄</button>
+            <span style="font-size: 0.8rem; letter-spacing: 1px; font-weight: bold;">SONANDO EN NUESTRA ROCOLA</span>
+            <span style="width: 24px;"></span>
+        </div>
+
+        <div class="modal-body">
+            <img src="" alt="Carátula" class="big-cover" id="modal-cover">
+
+            <div class="modal-song-info">
+                <div>
+                    <h2 id="modal-title">Título</h2>
+                    <p id="modal-artist">Artista</p>
+                </div>
+                <span style="font-size: 1.5rem;">❤️</span>
+            </div>
+
+            <div class="lyrics-card">
+                <div class="lyrics-label">💌 Por qué elegí este disco para ti</div>
+                <div class="lyrics-text" id="modal-note">Aquí va tu mensaje...</div>
+            </div>
+
+            <div class="progress-container">
+                <input type="range" id="progress-bar" value="0" min="0" max="100">
+                <div class="time-row">
+                    <span id="current-time">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+
+            <div class="modal-controls">
+                <button class="btn-icon" style="font-size: 1.8rem;" onclick="prevSong()">⏮️</button>
+                <button class="modal-play-btn" id="modal-play-btn" onclick="togglePlay()">▶️</button>
+                <button class="btn-icon" style="font-size: 1.8rem;" onclick="nextSong()">⏭️</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
