@@ -1,81 +1,93 @@
-// PERSONALIZA AQUÍ TUS DISCOS, FOTOS, MP3 Y POEMAS
 const discos = [
     {
         titulo: "Making Love Out Of Nothing At All",
         artista: "Air Supply",
-        archivo: "canciones/cancion1.mp3",
-        portada: "portadas/foto1.jpg",
+        archivo: "Air Supply - Making Love Out Of Nothing At All.mp3",
+        portada: "foto1.jpg",
         nota: "Entre el ruido del mundo y su compás,\ntú llegaste a encender mi madrugada,\ny hoy entiendo que lo que amo de verdad\nnace de ti, sin pedir ni esperar nada."
     },
     {
         titulo: "Rewrite The Stars",
         artista: "Anne-Marie & James Arthur",
-        archivo: "canciones/cancion2.mp3",
-        portada: "portadas/foto2.jpg",
+        archivo: "Anne-Marie & James Arthur - Rewrite The Stars.mp3",
+        portada: "foto2.jpg",
         nota: "No importa lo que diga el universo,\nsi el cielo tiene un rumbo ya trazado;\ncontigo quiero escribir un nuevo verso\ny hacer que cada instante sea a tu lado."
     },
     {
         titulo: "The Power Of Love",
         artista: "Céline Dion",
-        archivo: "canciones/cancion3.mp3",
-        portada: "portadas/foto3.jpg",
+        archivo: "Céline Dion - The Power Of Love.mp3",
+        portada: "foto3.jpg",
         nota: "Hay una fuerza suave en tu mirada\nque calma lo que pesa y lo que duele;\ndos meses ya de historia iluminada\ny un cariño que crece y no se mueve."
     },
     {
         titulo: "A Thousand Years",
         artista: "Christina Perri",
-        archivo: "canciones/cancion4.mp3",
-        portada: "portadas/foto4.jpg",
+        archivo: "Christina Perri - A Thousand Years.mp3",
+        portada: "foto4.jpg",
         nota: "Si el tiempo se midiera en esperanzas,\nyo te habría buscado desde antes;\nhoy celebro contigo estas andanzas\ny el brillo de tus ojos tan constantes."
     },
     {
         titulo: "It's you",
         artista: "Ali Gatie",
-        archivo: "canciones/cancion5.mp3",
-        portada: "portadas/foto5.jpg",
+        archivo: "It's you • Ali Gatie.mp3",
+        portada: "foto5.jpg",
         nota: "Puedo recorrer mil caminos distintos,\nprobar mil melodías y mil nombres,\npero en todos mis días y mis instintos\neres tú quien da sentido a mis razones."
     },
     {
         titulo: "All Of Me",
         artista: "John Legend",
-        archivo: "canciones/cancion6.mp3",
-        portada: "portadas/foto6.jpg",
+        archivo: "John Legend - All Of Me.mp3",
+        portada: "foto6.jpg",
         nota: "Con tus luces, tus risas y tus giros,\ncon todo lo que eres y lo que siento,\nte doy cada latido y mis suspiros,\nmi todo en este dulce y fiel momento."
     },
     {
         titulo: "Stargazin",
         artista: "Myles Smith",
-        archivo: "canciones/cancion7.mp3",
-        portada: "portadas/foto7.jpg",
+        archivo: "Myles Smith - Stargazin (Lyric Video).mp3",
+        portada: "foto7.jpg",
         nota: "Mirando hacia lo alto en la penumbra\nparece que las estrellas se acercaran,\ncomo tu voz que dulce me deslumbra\ncuando tus manos mi camino aclaran."
     },
     {
         titulo: "Daylight",
         artista: "Taylor Swift",
-        archivo: "canciones/cancion8.mp3",
-        portada: "portadas/foto8.jpg",
+        archivo: "Taylor Swift - Daylight.mp3",
+        portada: "foto8.jpg",
         nota: "Antes solo veía sombras grises,\nhoy veo claridad donde tú pisas;\nme enseñaste a mirar días felices\ny a guardar mi paz entera en tu sonrisa."
     },
     {
         titulo: "Lover",
         artista: "Taylor Swift",
-        archivo: "canciones/cancion9.mp3",
-        portada: "portadas/foto9.jpg",
+        archivo: "Taylor Swift - Lover.mp3",
+        portada: "foto9.jpg",
         nota: "Mi casa no es de muros ni de ladrillos,\nes el calor de estar junto a tu abrigo;\nfelices dos meses, tiernos brillos,\nquiero seguir soñando siempre contigo."
     },
     {
         titulo: "Ours",
         artista: "Taylor Swift",
-        archivo: "canciones/cancion10.mp3",
-        portada: "portadas/foto10.jpg",
+        archivo: "Taylor Swift - Ours.mp3",
+        portada: "foto10.jpg",
         nota: "Que hablen si quieren, que se asombre el viento,\neste pedazo de historia es nuestro y solo;\npor estos dos meses te lo comento:\ntu amor es mi calor, mi sol, mi polo."
     }
 ];
+
+const fallbackImg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><rect width="100%" height="100%" fill="#ff4d6d"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="56">♪</text></svg>'
+);
 
 let currentIndex = 0;
 let isPlaying = false;
 const audio = document.getElementById("audio");
 const progressBar = document.getElementById("progress-bar");
+const statusMsg = document.getElementById("status-msg");
+
+function applyImageFallback(imgEl, src) {
+    imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackImg;
+    };
+    imgEl.src = src;
+}
 
 function renderJukebox() {
     const grid = document.getElementById("vinyl-grid");
@@ -95,14 +107,8 @@ function renderJukebox() {
 
         const cover = document.createElement("img");
         cover.className = "vinyl-cover";
-        cover.src = disco.portada;
         cover.alt = disco.titulo;
-        cover.onerror = function () {
-            this.onerror = null;
-            this.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-                '<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150"><rect width="100%" height="100%" fill="#ff4d6d"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="48">♪</text></svg>'
-            );
-        };
+        applyImageFallback(cover, disco.portada);
 
         const hole = document.createElement("div");
         hole.className = "vinyl-hole";
@@ -149,16 +155,17 @@ function loadDisk(index) {
     const disco = discos[index];
     if (!disco) return;
 
-    audio.src = disco.archivo;
+    statusMsg.textContent = "";
+    audio.src = encodeURI(disco.archivo);
     audio.load();
 
     document.getElementById("bar-title").textContent = disco.titulo;
     document.getElementById("bar-artist").textContent = disco.artista;
-    document.getElementById("bar-cover").src = disco.portada;
+    applyImageFallback(document.getElementById("bar-cover"), disco.portada);
 
     document.getElementById("modal-title").textContent = disco.titulo;
     document.getElementById("modal-artist").textContent = disco.artista;
-    document.getElementById("modal-cover").src = disco.portada;
+    applyImageFallback(document.getElementById("modal-cover"), disco.portada);
     document.getElementById("modal-note").textContent = disco.nota;
 }
 
@@ -168,6 +175,7 @@ function playAudio() {
         playPromise
             .then(() => {
                 isPlaying = true;
+                statusMsg.textContent = "";
                 updateUI();
             })
             .catch(() => {
@@ -221,6 +229,12 @@ function closeModal() {
     document.getElementById("modal").classList.remove("open");
 }
 
+audio.addEventListener("error", () => {
+    isPlaying = false;
+    statusMsg.textContent = `No se pudo cargar "${discos[currentIndex].archivo}". Revisa el nombre exacto en GitHub.`;
+    updateUI();
+});
+
 audio.addEventListener("timeupdate", () => {
     if (audio.duration && !Number.isNaN(audio.duration)) {
         progressBar.value = (audio.currentTime / audio.duration) * 100;
@@ -244,6 +258,5 @@ function formatTime(sec) {
     return `${m}:${s < 10 ? "0" : ""}${s}`;
 }
 
-// Inicializar vista
 loadDisk(0);
 renderJukebox();
