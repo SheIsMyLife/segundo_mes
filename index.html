@@ -22,41 +22,41 @@
     <!-- BARRA INFERIOR TIPO SPOTIFY -->
     <div class="spotify-bar" onclick="openModal()">
         <div class="bar-info">
-            <img src="" alt="Portada" class="bar-cover" id="bar-cover">
+            <img src="portadas/foto1.jpg" alt="Portada" class="bar-cover" id="bar-cover">
             <div class="bar-text">
                 <div class="bar-title" id="bar-title">Elige un disco...</div>
-                <div class="bar-artist" id="bar-artist">Toca aquí para ver la dedicatoria</div>
+                <div class="bar-artist" id="bar-artist">Toca aquí para ver el poema</div>
             </div>
         </div>
         <div class="bar-controls" onclick="event.stopPropagation()">
-            <button class="btn-icon" onclick="prevSong()" title="Anterior">⏮️</button>
-            <button class="btn-main-play" id="bar-play-btn" onclick="togglePlay()" title="Reproducir/Pausar">▶️</button>
-            <button class="btn-icon" onclick="nextSong()" title="Siguiente">⏭️</button>
+            <button type="button" class="btn-icon" onclick="prevSong()" title="Anterior">⏮️</button>
+            <button type="button" class="btn-main-play" id="bar-play-btn" onclick="togglePlay()" title="Reproducir/Pausar">▶️</button>
+            <button type="button" class="btn-icon" onclick="nextSong()" title="Siguiente">⏭️</button>
         </div>
     </div>
 
     <!-- VISTA EXPANDIDA TIPO SPOTIFY -->
     <div class="now-playing-modal" id="modal">
         <div class="modal-top">
-            <button class="btn-icon" onclick="closeModal()" title="Cerrar">⌄</button>
-            <span style="font-size: 0.8rem; letter-spacing: 1px; font-weight: bold;">SONANDO EN NUESTRA ROCOLA</span>
-            <span style="width: 24px;"></span>
+            <button type="button" class="btn-icon" onclick="closeModal()" title="Cerrar">⌄</button>
+            <span class="modal-header-label">SONANDO EN NUESTRA ROCOLA</span>
+            <span class="modal-spacer"></span>
         </div>
 
         <div class="modal-body">
-            <img src="" alt="Carátula" class="big-cover" id="modal-cover">
+            <img src="portadas/foto1.jpg" alt="Carátula" class="big-cover" id="modal-cover">
 
             <div class="modal-song-info">
                 <div>
                     <h2 id="modal-title">Título</h2>
                     <p id="modal-artist">Artista</p>
                 </div>
-                <span style="font-size: 1.5rem;">❤️</span>
+                <span class="modal-heart">❤️</span>
             </div>
 
             <div class="lyrics-card">
-                <div class="lyrics-label">💌 Por qué elegí este disco para ti</div>
-                <div class="lyrics-text" id="modal-note">Aquí va tu mensaje...</div>
+                <div class="lyrics-label">💌 Un verso para este disco que elegiste</div>
+                <div class="lyrics-text" id="modal-note">Aquí va tu poema...</div>
             </div>
 
             <div class="progress-container">
@@ -68,14 +68,14 @@
             </div>
 
             <div class="modal-controls">
-                <button class="btn-icon" style="font-size: 1.8rem;" onclick="prevSong()">⏮️</button>
-                <button class="modal-play-btn" id="modal-play-btn" onclick="togglePlay()">▶️</button>
-                <button class="btn-icon" style="font-size: 1.8rem;" onclick="nextSong()">⏭️</button>
+                <button type="button" class="btn-icon modal-skip-btn" onclick="prevSong()">⏮️</button>
+                <button type="button" class="modal-play-btn" id="modal-play-btn" onclick="togglePlay()">▶️</button>
+                <button type="button" class="btn-icon modal-skip-btn" onclick="nextSong()">⏭️</button>
             </div>
         </div>
     </div>
 
-    <audio id="audio"></audio>
+    <audio id="audio" preload="metadata"></audio>
 
     <script src="script.js"></script>
 </body>
